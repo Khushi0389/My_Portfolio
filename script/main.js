@@ -29,7 +29,7 @@
   /* Sections settle into place as they arrive. Text stays readable throughout. */
   if (!still) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('far'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -25% 0px' });
-    $$('.work,.skills,.about,.certs,.contact').forEach(s => { s.classList.add('far'); io.observe(s); });
+    $$('.work,.skills,.about,.paper,.certs,.contact').forEach(s => { s.classList.add('far'); io.observe(s); });
   }
 
   /* Projects: each title is heaviest while it crosses the middle of the screen. */
@@ -44,6 +44,22 @@
       const near = Math.max(0, 1 - Math.abs(r.top + r.height / 2 - innerHeight * .5) / (innerHeight * .42));
       titles[i].style.fontWeight = Math.round(400 + 420 * near * near);
     });
+  }
+
+  /* Paper results count up the first time they are seen. */
+  if (!still) {
+    const counts = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      counts.unobserve(e.target);
+      const end = +e.target.dataset.count, t0 = performance.now();
+      const tick = now => {
+        const p = Math.max(0, Math.min(1, (now - t0) / 1400));
+        e.target.textContent = (end * (1 - (1 - p) ** 4)).toFixed(2) + '%';
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }), { threshold: 1 });
+    $$('[data-count]').forEach(el => counts.observe(el));
   }
 
   /* Reading line in the header, and the current section. */
@@ -61,7 +77,7 @@
   onScroll();
 
   /* Skills, each linked to the projects that use it */
-  const names = Object.fromEntries($$('.step').map(s => [s.id, $('h3', s).textContent]));
+  const names = Object.fromEntries([...$$('.step').map(s => [s.id, $('h3', s).textContent]), ...$$('[data-name]').map(s => [s.id, s.dataset.name])]);
   const skills = $$('.groups button'), read = $('.read');
   function show(b) {
     skills.forEach(p => p.setAttribute('aria-pressed', p === b));

@@ -89,6 +89,18 @@ h1 i{font-style:normal}
 .path b{display:block;font:600 21px/26px var(--serif)}
 .path span{display:block;margin-top:4px}
 
+.paper{background:var(--ink);color:#fff}
+.cols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(36px,7vw,112px);margin-top:clamp(28px,3.5vw,48px)}
+.paper h3{font:500 clamp(28px,3.2vw,46px)/1.12 var(--serif);letter-spacing:-.01em;color:var(--blush);text-wrap:balance}
+.paper h3 a{text-decoration:none}
+.paper h3 a:hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
+.paper h3+p{margin:22px 0 14px;max-width:36em}
+.paper .go{display:inline-block}
+.paper dl{margin:28px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.paper dl div{display:flex;flex-direction:column;border-top:1px solid #8c747c;padding-top:16px}
+.paper dd{margin:0;font:500 clamp(34px,3.6vw,52px)/1.1 var(--serif);color:var(--blush);font-variant-numeric:tabular-nums}
+.paper dt{margin-top:6px;font-size:15px}
+
 .certs{background:#fff}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(20px,3vw,40px);margin-top:clamp(32px,4vw,56px)}
 .cert{text-decoration:none;display:flex;flex-direction:column}
@@ -135,7 +147,7 @@ dialog[open] img{animation:open .7s var(--ease)}
   .go{justify-self:start}
   .board{grid-template-columns:minmax(0,1fr)}
   .read{position:static;order:-1;min-height:260px}
-  .about .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+  .about .wrap,.contact .wrap,.cols{grid-template-columns:minmax(0,1fr)}
   .path li{grid-template-columns:3.6em minmax(0,1fr)}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -152,4 +164,4 @@ dialog[open] img{animation:open .7s var(--ease)}
    resets this axis, hence !important. */
 h1{font-variation-settings:"opsz" 60!important}
 h2{font-variation-settings:"opsz" 26!important}
-h3,b,.home,.groups button,.contact li a{font-variation-settings:"opsz" 11!important}
+h3,b,dd,.home,.groups button,.contact li a{font-variation-settings:"opsz" 11!important}
