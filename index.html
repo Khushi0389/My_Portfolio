@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>Khushi Gupta</title>
-<meta name="claude:search" content="Personal portfolio website of a software engineer who builds chip-design tools. Blush pink and black, with circuit wires that route themselves around a portrait, a field of dots that redraws each project, a pinout of skills, certificates and a contact form.">
+<meta name="claude:search" content="Personal portfolio website of a senior engineer. Blush pink and black with a large serif name, a portrait beside source code that writes itself, an animated list of projects, skills linked to projects, certificates and a contact form.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Khushi Gupta is a senior engineer in Bengaluru who builds custom EDA tools and software. Projects, skills, certificates and contact.">
+<meta name="description" content="Khushi Gupta is a senior engineer in Bengaluru who builds custom tools and software. Projects, skills, certificates and contact.">
 <meta name="theme-color" content="#f7c6d3">
 <meta property="og:title" content="Khushi Gupta, Senior Engineer">
-<meta property="og:description" content="Custom EDA tools and software. Projects, skills and contact.">
+<meta property="og:description" content="Custom tools and software. Projects, skills and contact.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://khushi0389.github.io/My_Portfolio/">
 <meta property="og:image" content="https://khushi0389.github.io/My_Portfolio/images/share.jpg">
@@ -31,111 +31,101 @@
 
 <main>
 <section class="hero" id="home">
-  <canvas id="wires" aria-hidden="true"></canvas>
-  <h1 aria-label="Khushi Gupta"><span aria-hidden="true" data-block><i>K</i><i>h</i><i>u</i><i>s</i><i>h</i><i>i</i></span><span aria-hidden="true" data-block><i>G</i><i>u</i><i>p</i><i>t</i><i>a</i></span></h1>
-  <img class="portrait" src="images/portrait.jpg" width="364" height="464" alt="Khushi Gupta, arms folded, in front of an ivy-covered wall">
-  <div class="intro" data-block>
-    <p>Senior engineer in Bengaluru, building custom EDA tools: the software that chips are designed with.</p>
+  <h1 aria-label="Khushi Gupta"><span aria-hidden="true"><i>K</i><i>h</i><i>u</i><i>s</i><i>h</i><i>i</i></span> <span aria-hidden="true"><i>G</i><i>u</i><i>p</i><i>t</i><i>a</i></span></h1>
+  <div class="intro">
+    <p>Senior engineer in Bengaluru. I build custom tools and software, from C++ servers to machine learning apps.</p>
     <div class="acts">
       <a class="btn" href="#work">See my work</a>
       <a class="btn line" href="files/Khushi_Gupta_CV.pdf" download>Download CV</a>
     </div>
   </div>
-  <p class="hint" data-block>Tap or click any empty space to route a new wire.</p>
+  <canvas id="source" aria-hidden="true"></canvas>
+  <img class="portrait" src="images/portrait.jpg" width="364" height="464" alt="Khushi Gupta">
 </section>
 
 <section class="work" id="work">
-  <div class="stage" aria-hidden="true"><canvas id="dots"></canvas></div>
-  <div class="steps">
-    <div class="lead">
-      <h2>Nine projects, drawn with the same 900 dots</h2>
-      <p>Scroll and they rearrange themselves into what each one does.</p>
-    </div>
-      <article class="step" id="http" data-shape="http">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="steps">
+      <article class="step" id="http">
         <h3>C++ HTTP server</h3>
-        <p>A web server written from raw Linux sockets. It parses GET and POST requests, serves files with gzip, keeps connections alive and gives every client its own thread.</p>
-        <p class="tools">C++, sockets, threads, zlib</p>
-        <a class="go" href="https://github.com/Khushi0389/cpp-http-server" target="_blank" rel="noopener">View the code</a>
+        <div><p>A web server written from raw Linux sockets. It parses GET and POST requests, serves files with gzip, keeps connections alive and gives every client its own thread.</p><p class="tools">C++, sockets, threads, zlib</p></div>
+        <a class="go" href="https://github.com/Khushi0389/cpp-http-server" target="_blank" rel="noopener" aria-label="View the code: C++ HTTP server">View the code</a>
       </article>
-      <article class="step" id="move" data-shape="move">
+      <article class="step" id="move">
         <h3>SmartMove</h3>
-        <p>Reads a phone’s accelerometer and gyroscope and tells whether its owner is walking, climbing stairs, sitting, standing or lying down. The best of three models reached 96% accuracy.</p>
-        <p class="tools">Python, scikit-learn, SVM, random forest, KNN</p>
-        <a class="go" href="https://github.com/Khushi0389/SmartMove-HAR-Project" target="_blank" rel="noopener">View the code</a>
+        <div><p>Reads a phone’s accelerometer and gyroscope and tells whether its owner is walking, climbing stairs, sitting, standing or lying down. The best of three models reached 96% accuracy.</p><p class="tools">Python, scikit-learn, SVM, random forest, KNN</p></div>
+        <a class="go" href="https://github.com/Khushi0389/SmartMove-HAR-Project" target="_blank" rel="noopener" aria-label="View the code: SmartMove">View the code</a>
       </article>
-      <article class="step" id="match" data-shape="match">
+      <article class="step" id="match">
         <h3>SkillMatch.AI</h3>
-        <p>Compares a résumé with a job description, pulls out the skills in both, scores the match and writes a PDF report. Every past analysis stays in the user’s history.</p>
-        <p class="tools">Python, FastAPI, Streamlit, spaCy, Hugging Face</p>
-        <a class="go" href="https://github.com/Khushi0389/skillmatch-ai" target="_blank" rel="noopener">View the code</a>
+        <div><p>Compares a résumé with a job description, pulls out the skills in both, scores the match and writes a PDF report. Every past analysis stays in the user’s history.</p><p class="tools">Python, FastAPI, Streamlit, spaCy, Hugging Face</p></div>
+        <a class="go" href="https://github.com/Khushi0389/skillmatch-ai" target="_blank" rel="noopener" aria-label="View the code: SkillMatch.AI">View the code</a>
       </article>
-      <article class="step" id="cluster" data-shape="cluster">
+      <article class="step" id="cluster">
         <h3>Earthquake clustering</h3>
-        <p>A desktop tool that loads earthquake records, groups them with a density-based algorithm written by hand, and draws each cluster on a map.</p>
-        <p class="tools">Java, Swing</p>
-        <a class="go" href="https://github.com/Khushi0389/ClusteringAnalysis" target="_blank" rel="noopener">View the code</a>
+        <div><p>A desktop tool that loads earthquake records, groups them with a density-based algorithm written by hand, and draws each cluster on a map.</p><p class="tools">Java, Swing</p></div>
+        <a class="go" href="https://github.com/Khushi0389/ClusteringAnalysis" target="_blank" rel="noopener" aria-label="View the code: Earthquake clustering">View the code</a>
       </article>
-      <article class="step" id="teach" data-shape="teach">
+      <article class="step" id="teach">
         <h3>TeachTrack</h3>
-        <p>An Android app for teachers: attendance, marks and courses in one place, with bulk import from CSV and export to PDF.</p>
-        <p class="tools">Java, Android, SQLite</p>
-        <a class="go" href="https://github.com/Khushi0389/TeachTrack" target="_blank" rel="noopener">View the code</a>
+        <div><p>An Android app for teachers: attendance, marks and courses in one place, with bulk import from CSV and export to PDF.</p><p class="tools">Java, Android, SQLite</p></div>
+        <a class="go" href="https://github.com/Khushi0389/TeachTrack" target="_blank" rel="noopener" aria-label="View the code: TeachTrack">View the code</a>
       </article>
-      <article class="step" id="snap" data-shape="snap">
+      <article class="step" id="snap">
         <h3>SnapSocial</h3>
-        <p>A social app for Android with photo posts, stories, likes and comments, plus a daily tip for everyone who opens it.</p>
-        <p class="tools">Java, Android, Firebase</p>
-        <a class="go" href="https://github.com/Khushi0389/SnapSocial" target="_blank" rel="noopener">View the code</a>
+        <div><p>A social app for Android with photo posts, stories, likes and comments, plus a daily tip for everyone who opens it.</p><p class="tools">Java, Android, Firebase</p></div>
+        <a class="go" href="https://github.com/Khushi0389/SnapSocial" target="_blank" rel="noopener" aria-label="View the code: SnapSocial">View the code</a>
       </article>
-      <article class="step" id="log" data-shape="log">
+      <article class="step" id="log">
         <h3>DailyLog</h3>
-        <p>A journal with a clean REST API behind it. Entries can be written, read, edited and deleted, and the database can be swapped.</p>
-        <p class="tools">Java, Spring Boot, MySQL</p>
-        <a class="go" href="https://github.com/Khushi0389/DailyLog" target="_blank" rel="noopener">View the code</a>
+        <div><p>A journal with a clean REST API behind it. Entries can be written, read, edited and deleted, and the database can be swapped.</p><p class="tools">Java, Spring Boot, MySQL</p></div>
+        <a class="go" href="https://github.com/Khushi0389/DailyLog" target="_blank" rel="noopener" aria-label="View the code: DailyLog">View the code</a>
       </article>
-      <article class="step" id="chat" data-shape="chat">
+      <article class="step" id="chat">
         <h3>Hotel booking bot</h3>
-        <p>A chatbot built on AWS that takes hotel bookings in conversation, connected to Facebook and WhatsApp.</p>
-        <p class="tools">AWS, Facebook, WhatsApp</p>
-        <a class="go" href="https://www.facebook.com/profile.php?id=61553286394216" target="_blank" rel="noopener">Open the bot’s page</a>
+        <div><p>A chatbot built on AWS that takes hotel bookings in conversation, connected to Facebook and WhatsApp.</p><p class="tools">AWS, Facebook, WhatsApp</p></div>
+        <a class="go" href="https://www.facebook.com/profile.php?id=61553286394216" target="_blank" rel="noopener" aria-label="Open the bot’s page: Hotel booking bot">Open the bot’s page</a>
       </article>
-      <article class="step" id="qr" data-shape="qr">
+      <article class="step" id="qr">
         <h3>QR code generator</h3>
-        <p>Type a link or some text, choose a size, and get a QR code in the browser. The one drawn here is real: scan it and it opens this site.</p>
-        <p class="tools">HTML, CSS, JavaScript</p>
-        <a class="go" href="https://khushi0389.github.io/qr-code-generator/" target="_blank" rel="noopener">Try it live</a>
+        <div><p>Type a link or some text, choose a size, and get a QR code in the browser.</p><p class="tools">HTML, CSS, JavaScript</p></div>
+        <a class="go" href="https://khushi0389.github.io/qr-code-generator/" target="_blank" rel="noopener" aria-label="Try it live: QR code generator">Try it live</a>
       </article>
+    </div>
   </div>
 </section>
 
 <section class="skills" id="skills">
   <div class="wrap">
-    <h2>Skills, as a pinout</h2>
-    <p class="sub">Choose a pin to see where I have used it.</p>
-    <div class="chip">
-      <ul class="pins left"><li><button type="button" data-used="http">C++</button></li><li><button type="button" data-used="teach snap log cluster">Java</button></li><li><button type="button" data-used="move match">Python</button></li><li><button type="button" data-used="qr">JavaScript</button></li><li><button type="button" data-used="=Studied in the Google Data Analytics certificate">SQL</button></li><li><button type="button" data-used="qr">HTML, CSS</button></li><li><button type="button" data-used="log">Spring Boot</button></li><li><button type="button" data-used="=Sentiment analysis tool, NLP internship">Flask</button></li><li><button type="button" data-used="match">FastAPI</button></li><li><button type="button" data-used="match">Streamlit</button></li><li><button type="button" data-used="cluster">Swing</button></li><li><button type="button" data-used="teach snap">Android</button></li></ul>
-      <div class="die"></div>
-      <div class="read" aria-live="polite"><b>C++</b><p></p></div>
-      <ul class="pins right"><li><button type="button" data-used="move match">scikit-learn</button></li><li><button type="button" data-used="match">spaCy</button></li><li><button type="button" data-used="match">Hugging Face</button></li><li><button type="button" data-used="=Certificate from Great Learning">Power BI</button></li><li><button type="button" data-used="log">MySQL</button></li><li><button type="button" data-used="teach match">SQLite</button></li><li><button type="button" data-used="=Also in my toolkit">MongoDB</button></li><li><button type="button" data-used="snap">Firebase</button></li><li><button type="button" data-used="chat">AWS</button></li><li><button type="button" data-used="http">Linux</button></li><li><button type="button" data-used="=Version Control certificate from Meta">Git</button></li><li><button type="button" data-used="=Also in my toolkit">Postman</button></li></ul>
+    <h2>Skills</h2>
+    <p class="sub">Choose one to see where I have used it.</p>
+    <div class="board">
+      <div class="groups">
+        <div><h3>Languages</h3><ul><li><button type="button" data-used="http">C++</button></li><li><button type="button" data-used="teach snap log cluster">Java</button></li><li><button type="button" data-used="move match">Python</button></li><li><button type="button" data-used="qr">JavaScript</button></li><li><button type="button" data-used="=Studied in the Google Data Analytics certificate">SQL</button></li><li><button type="button" data-used="qr">HTML, CSS</button></li></ul></div>
+        <div><h3>Frameworks</h3><ul><li><button type="button" data-used="log">Spring Boot</button></li><li><button type="button" data-used="match">FastAPI</button></li><li><button type="button" data-used="=Sentiment analysis tool, NLP internship">Flask</button></li><li><button type="button" data-used="match">Streamlit</button></li><li><button type="button" data-used="teach snap">Android</button></li><li><button type="button" data-used="cluster">Swing</button></li></ul></div>
+        <div><h3>Machine learning and data</h3><ul><li><button type="button" data-used="move match">scikit-learn</button></li><li><button type="button" data-used="match">spaCy</button></li><li><button type="button" data-used="match">Hugging Face</button></li><li><button type="button" data-used="=Certificate from Great Learning">Power BI</button></li></ul></div>
+        <div><h3>Databases, cloud and tools</h3><ul><li><button type="button" data-used="log">MySQL</button></li><li><button type="button" data-used="teach match">SQLite</button></li><li><button type="button" data-used="=Also in my toolkit">MongoDB</button></li><li><button type="button" data-used="snap">Firebase</button></li><li><button type="button" data-used="chat">AWS</button></li><li><button type="button" data-used="http">Linux</button></li><li><button type="button" data-used="=Version Control certificate from Meta">Git</button></li><li><button type="button" data-used="=Also in my toolkit">Postman</button></li></ul></div>
+      </div>
+      <div class="read" aria-live="polite"><b></b><p></p></div>
     </div>
   </div>
 </section>
 
 <section class="about" id="about">
   <div class="wrap">
-    <img src="images/khushi-bengaluru.jpg" width="479" height="617" loading="lazy" alt="Khushi sitting outdoors in a city square, beside a colourful bus">
     <div>
       <h2>I like turning messy engineering problems into tools people actually use</h2>
-      <p>My day job is making chip-design workflows faster and more reliable. Before that I tested web platforms, built NLP tools and made Android apps, and I studied computer science twice over.</p>
+      <p>My day job is building custom EDA tools and software that make engineering workflows faster and more reliable. Before that I tested web platforms, built NLP tools and made Android apps.</p>
+    </div>
       <ol class="path">
         <li><time>Now</time><div><b>Senior Engineer</b><span>Custom EDA tools and software, Bengaluru</span></div></li>
-        <li><time>2024</time><div><b>M.Tech, Computer Science (Advanced Computing)</b><span>Maulana Azad National Institute of Technology, Bhopal. CGPA 9.5</span></div></li>
+        <li><time>2024</time><div><b>M.Tech, Computer Science (Advanced Computing)</b><span>Maulana Azad National Institute of Technology, Bhopal</span></div></li>
         <li><time>2024</time><div><b>Web Development Intern</b><span>OctaNet Services. Built a responsive landing page and a to-do app</span></div></li>
         <li><time>2023</time><div><b>Web Solutions Intern</b><span>Globals ITeS, Bangalore. Tested e-commerce and tourism platforms and reported more than 25 bugs</span></div></li>
         <li><time>2022</time><div><b>NLP Intern</b><span>Jorhat Engineering College. Built a sentiment analysis tool with a live web interface</span></div></li>
-        <li><time>2020</time><div><b>B.Tech, Computer Science and Engineering</b><span>Jorhat Engineering College, Assam. CGPA 9.17</span></div></li>
+        <li><time>2020</time><div><b>B.Tech, Computer Science and Engineering</b><span>Jorhat Engineering College, Assam</span></div></li>
       </ol>
-    </div>
   </div>
 </section>
 
@@ -204,8 +194,7 @@
 <dialog id="viewer" aria-label="Certificate"><img alt=""><button class="btn" type="button">Close</button></dialog>
 
 <script src="script/email.min.js" defer></script>
-<script src="script/wires.js" defer></script>
-<script src="script/dots.js" defer></script>
+<script src="script/source.js" defer></script>
 <script src="script/main.js" defer></script>
 </body>
 </html>

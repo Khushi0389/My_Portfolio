@@ -32,27 +32,39 @@
     $$('.work,.skills,.about,.certs,.contact').forEach(s => { s.classList.add('far'); io.observe(s); });
   }
 
-  /* Reading line in the header, current section, and the career line. */
-  const links = $$('nav a'), targets = links.map(a => $(a.hash)), path = $('.path'), stops = $$('li', path);
+  /* Projects: each title is heaviest while it crosses the middle of the screen. */
+  const titles = $$('.step h3');
+  if (!still) {
+    const lines = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('off'); lines.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+    $$('.step').forEach(s => { s.classList.add('off'); lines.observe(s); });
+  }
+  function weighTitles() {
+    if (still) return;
+    titles.map(t => t.getBoundingClientRect()).forEach((r, i) => {
+      const near = Math.max(0, 1 - Math.abs(r.top + r.height / 2 - innerHeight * .5) / (innerHeight * .42));
+      titles[i].style.fontWeight = Math.round(400 + 420 * near * near);
+    });
+  }
+
+  /* Reading line in the header, and the current section. */
+  const links = $$('nav a'), targets = links.map(a => $(a.hash));
+  $$('.path li').forEach((li, i) => li.style.setProperty('--n', i));
   function onScroll() {
+    weighTitles();
     root.style.setProperty('--read', scrollY / Math.max(1, root.scrollHeight - innerHeight));
     let cur = -1;
     targets.forEach((t, i) => { if (t.getBoundingClientRect().top < innerHeight * .4) cur = i; });
     links.forEach((a, i) => i === cur ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-    const line = still ? 1e9 : innerHeight * .72, r = path.getBoundingClientRect();
-    path.style.setProperty('--run', Math.max(0, Math.min(1, (line - r.top - 14) / (r.height - 58))));
-    stops.forEach(s => s.classList.toggle('lit', s.getBoundingClientRect().top + 14 < line));
   }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
   onScroll();
 
-  /* Skills pinout */
+  /* Skills, each linked to the projects that use it */
   const names = Object.fromEntries($$('.step').map(s => [s.id, $('h3', s).textContent]));
-  const pins = $$('.pins button'), read = $('.read');
-  $$('.pins').forEach(ul => $$('li', ul).forEach((li, i) => li.style.setProperty('--n', i)));
+  const skills = $$('.groups button'), read = $('.read');
   function show(b) {
-    pins.forEach(p => p.setAttribute('aria-pressed', p === b));
+    skills.forEach(p => p.setAttribute('aria-pressed', p === b));
     $('b', read).textContent = b.textContent;
     const box = $('p', read), used = b.dataset.used;
     box.textContent = '';
@@ -60,12 +72,12 @@
     else used.split(' ').forEach(id => { const a = document.createElement('a'); a.href = '#' + id; a.textContent = names[id]; box.append(a); });
     read.classList.remove('swap'); void read.offsetWidth; read.classList.add('swap');
   }
-  let held = false; /* hovering previews a pin until one is clicked */
-  pins.forEach(b => {
+  let held = false; /* hovering previews a skill until one is clicked */
+  skills.forEach(b => {
     b.addEventListener('click', () => { held = true; show(b); });
     b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !held) show(b); });
   });
-  show(pins[0]);
+  show(skills[0]);
 
   /* Certificates open in place */
   const viewer = $('#viewer');
