@@ -1,70 +1,19 @@
-# 💼 Khushi Gupta - Personal Portfolio Website
+# Khushi Gupta, portfolio
 
-This is my personal portfolio website built with HTML, CSS, JavaScript, and Bootstrap. It showcases my journey as an M.Tech CSE student at NIT Bhopal, highlighting my skills, projects, coursework, and contact information.
+Live at [khushi0389.github.io/My_Portfolio](https://khushi0389.github.io/My_Portfolio/)
 
-## 🌐 Live Website
+Plain HTML, CSS and JavaScript, with no build step and no framework. Open `index.html` through any local server, for example `python3 -m http.server`.
 
-🔗 [Visit My Portfolio](https://khushi0389.github.io/My_Portfolio)
+| File | What it does |
+| --- | --- |
+| `index.html` | All the text, project links and certificates |
+| `style.css` | Colours, type and layout. The colours are the variables at the top |
+| `script/wires.js` | The wires in the hero, routed live with a shortest-path search |
+| `script/dots.js` | The 900 dots that draw each project |
+| `script/main.js` | Name effect, skills pinout, certificate viewer and contact form |
+| `script/email.min.js` | EmailJS browser SDK 4, which sends the contact form |
+| `files/Khushi_Gupta_CV.pdf` | The CV behind the download button |
 
-## 📁 Project Structure
+To add a project, copy an `<article class="step">` in `index.html`, give it a new `id` and `data-shape`, and add a shape with that name in `script/dots.js`.
 
-My_Portfolio/
-
-├── index.html # Main homepage
-
-├── style.css # Custom CSS styles
-
-├── script/script.js # JS for navbar behavior
-
-├── thankyou.html # Thank you page after contact form submission
-
-├── redirect.html # Redirect handler for FormSubmit
-
-├── files/
-│ └── Khushi_Gupta_CV.pdf # Resume/CV download
-
-├── images/ # Project and UI images
-
-└── README.md # Project info and instructions
-
-
-## 🛠️ Technologies Used
-
-- HTML5
-- CSS3
-- Bootstrap 5
-- JavaScript
-- Font Awesome
-- FormSubmit (for contact form)
-
-## 📬 Contact Form Setup
-
-This website uses [FormSubmit](https://formsubmit.co/) to handle form submissions.
-
-To redirect users to a custom thank you page after submission:
-
-1. Place `redirect.html` in the root folder.
-2. Set this in the form:
-   ```html
-   <input type="hidden" name="_next" value="https://khushi0389.github.io/My_Portfolio/redirect.html">
-   
-Inside redirect.html, use:
-
-<meta http-equiv="refresh" content="0;url=thankyou.html">
-🧠 Features
-Responsive navbar and hero section
-
-About section detailing background and interests
-
-Coursework with certificate links
-
-Portfolio with GitHub project links
-
-CV download
-
-Google Map embed
-
-Working contact form with social icons
-
-Fully responsive and mobile-friendly
-
+All motion switches off for visitors whose device asks for reduced motion.

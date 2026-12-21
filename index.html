@@ -1,403 +1,211 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <title>Khushi's Portfolio Website</title>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-        <!-- linking css file -->
-        <link rel="stylesheet" href="style.css">
-        <!-- bootstrap CDN -->
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
-        <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand&display=swap" rel="stylesheet">
-        <!-- Just before </body> -->
-<script src="https://cdn.emailjs.com/dist/email.min.js"></script>
-<script>
-  (function(){
-     emailjs.init("4vF2vCpRubD31lrYF"); 
-  })();
-</script>
-
-
-      </head>
+<head>
+<meta charset="utf-8">
+<title>Khushi Gupta</title>
+<meta name="claude:search" content="Personal portfolio website of a software engineer who builds chip-design tools. Blush pink and black, with circuit wires that route themselves around a portrait, a field of dots that redraws each project, a pinout of skills, certificates and a contact form.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Khushi Gupta is a senior engineer in Bengaluru who builds custom EDA tools and software. Projects, skills, certificates and contact.">
+<meta name="theme-color" content="#f7c6d3">
+<meta property="og:title" content="Khushi Gupta, Senior Engineer">
+<meta property="og:description" content="Custom EDA tools and software. Projects, skills and contact.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://khushi0389.github.io/My_Portfolio/">
+<meta property="og:image" content="https://khushi0389.github.io/My_Portfolio/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
 <body>
- <!-- navbar -->
- <nav class="navbar navbar-expand-lg fixed-top navbar-dark navbarScroll">
-    <div class="container">
-        <a class="navbar-brand" href="#">Khushi</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-        data-bs-target="#navbarSupportedContent"
-        aria-controls="navbarSupportedContent"
-        aria-expanded="false" aria-label="Toggle navigation">
-    <span class="navbar-toggler-icon"><span></span></span>
-</button>
+<a class="skip" href="#work">Skip to projects</a>
+<header>
+  <a class="home" href="#home" aria-label="Khushi Gupta, back to top">Khushi Gupta</a>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item active">
-                    <a class="nav-link" href="#home">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#about">About</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#services">Coursework</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#portfolio">Portfolio</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#contact">Contact</a>
-                </li>
-            </ul>
-            
-        </div>
+<main>
+<section class="hero" id="home">
+  <canvas id="wires" aria-hidden="true"></canvas>
+  <h1 aria-label="Khushi Gupta"><span aria-hidden="true" data-block><i>K</i><i>h</i><i>u</i><i>s</i><i>h</i><i>i</i></span><span aria-hidden="true" data-block><i>G</i><i>u</i><i>p</i><i>t</i><i>a</i></span></h1>
+  <img class="portrait" src="images/portrait.jpg" width="364" height="464" alt="Khushi Gupta, arms folded, in front of an ivy-covered wall">
+  <div class="intro" data-block>
+    <p>Senior engineer in Bengaluru, building custom EDA tools: the software that chips are designed with.</p>
+    <div class="acts">
+      <a class="btn" href="#work">See my work</a>
+      <a class="btn line" href="files/Khushi_Gupta_CV.pdf" download>Download CV</a>
     </div>
-</nav>
-<!-- main banner -->
-<section class="bgimage" id="home">
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 hero-text">
-                <!-- New image -->
-                <img src="images/circle.jpeg" class="circle-image" alt="Circle Image">
-
-                <!-- Adjusted heading and paragraph -->
-                <h2 class="hero_title">Hi, it's me Khushi</h2>
-                <p class="hero_desc">I am a student delving into technology. Explore this Portfolio for my projects in web development, software engineering, Android app development,
-                     and data analytics, showcasing innovation and continual learning. </p>
-            </div>
-        </div>
-    </div>
+  </div>
+  <p class="hint" data-block>Tap or click any empty space to route a new wire.</p>
 </section>
 
-
-
-<!-- about section-->
-<section id="about">
-    <div class="container mt-4 pt-4">
-        <h1 class="text-center">About Me</h1>
-        <div class="row mt-4">
-            <div class="col-lg-8">
-                <p>
-    I am a motivated and versatile individual with a strong foundation in computer science and a passion for continuous learning. Currently pursuing my M.Tech in Computer Science at Maulana Azad National Institute of Technology, Bhopal. I have gained hands-on experience through internships in web development, software testing, and natural language processing. I enjoy building meaningful projects that bridge theoretical knowledge with real-world applications.
-</p>
-
-                <div class="row mt-3">
-                    <div class="col-md-6">
-                        <ul>
-                            <li>Name: Khushi Gupta</li>
-                            <li>Age: 23</li>
-                            <li>Currently a Student</li>
-
-                        </ul>
-                    </div>
-                    <div class="col-md-6">
-                        <ul>
-                            <li>Internship experience in various domains.</li>
-                            <li>Familiar with data structures, algorithms</li>
-                            <li>Proficient in Java, C, C++, Python, Web development, Android Development</li>
-
-                        </ul>
-                    </div>
-                </div>
-                <div class="row mt-3">
-                   <p>
-    Driven by a desire to apply theoretical concepts in practical scenarios, I have developed a range of personal projects in areas like web development, Android app development, software engineering, and data analytics. These experiences reflect my enthusiasm for problem-solving and innovation.
-</p>
-
-                </div>
-            </div>
-        </div>
+<section class="work" id="work">
+  <div class="stage" aria-hidden="true"><canvas id="dots"></canvas></div>
+  <div class="steps">
+    <div class="lead">
+      <h2>Nine projects, drawn with the same 900 dots</h2>
+      <p>Scroll and they rearrange themselves into what each one does.</p>
+    </div>
+      <article class="step" id="http" data-shape="http">
+        <h3>C++ HTTP server</h3>
+        <p>A web server written from raw Linux sockets. It parses GET and POST requests, serves files with gzip, keeps connections alive and gives every client its own thread.</p>
+        <p class="tools">C++, sockets, threads, zlib</p>
+        <a class="go" href="https://github.com/Khushi0389/cpp-http-server" target="_blank" rel="noopener">View the code</a>
+      </article>
+      <article class="step" id="move" data-shape="move">
+        <h3>SmartMove</h3>
+        <p>Reads a phone’s accelerometer and gyroscope and tells whether its owner is walking, climbing stairs, sitting, standing or lying down. The best of three models reached 96% accuracy.</p>
+        <p class="tools">Python, scikit-learn, SVM, random forest, KNN</p>
+        <a class="go" href="https://github.com/Khushi0389/SmartMove-HAR-Project" target="_blank" rel="noopener">View the code</a>
+      </article>
+      <article class="step" id="match" data-shape="match">
+        <h3>SkillMatch.AI</h3>
+        <p>Compares a résumé with a job description, pulls out the skills in both, scores the match and writes a PDF report. Every past analysis stays in the user’s history.</p>
+        <p class="tools">Python, FastAPI, Streamlit, spaCy, Hugging Face</p>
+        <a class="go" href="https://github.com/Khushi0389/skillmatch-ai" target="_blank" rel="noopener">View the code</a>
+      </article>
+      <article class="step" id="cluster" data-shape="cluster">
+        <h3>Earthquake clustering</h3>
+        <p>A desktop tool that loads earthquake records, groups them with a density-based algorithm written by hand, and draws each cluster on a map.</p>
+        <p class="tools">Java, Swing</p>
+        <a class="go" href="https://github.com/Khushi0389/ClusteringAnalysis" target="_blank" rel="noopener">View the code</a>
+      </article>
+      <article class="step" id="teach" data-shape="teach">
+        <h3>TeachTrack</h3>
+        <p>An Android app for teachers: attendance, marks and courses in one place, with bulk import from CSV and export to PDF.</p>
+        <p class="tools">Java, Android, SQLite</p>
+        <a class="go" href="https://github.com/Khushi0389/TeachTrack" target="_blank" rel="noopener">View the code</a>
+      </article>
+      <article class="step" id="snap" data-shape="snap">
+        <h3>SnapSocial</h3>
+        <p>A social app for Android with photo posts, stories, likes and comments, plus a daily tip for everyone who opens it.</p>
+        <p class="tools">Java, Android, Firebase</p>
+        <a class="go" href="https://github.com/Khushi0389/SnapSocial" target="_blank" rel="noopener">View the code</a>
+      </article>
+      <article class="step" id="log" data-shape="log">
+        <h3>DailyLog</h3>
+        <p>A journal with a clean REST API behind it. Entries can be written, read, edited and deleted, and the database can be swapped.</p>
+        <p class="tools">Java, Spring Boot, MySQL</p>
+        <a class="go" href="https://github.com/Khushi0389/DailyLog" target="_blank" rel="noopener">View the code</a>
+      </article>
+      <article class="step" id="chat" data-shape="chat">
+        <h3>Hotel booking bot</h3>
+        <p>A chatbot built on AWS that takes hotel bookings in conversation, connected to Facebook and WhatsApp.</p>
+        <p class="tools">AWS, Facebook, WhatsApp</p>
+        <a class="go" href="https://www.facebook.com/profile.php?id=61553286394216" target="_blank" rel="noopener">Open the bot’s page</a>
+      </article>
+      <article class="step" id="qr" data-shape="qr">
+        <h3>QR code generator</h3>
+        <p>Type a link or some text, choose a size, and get a QR code in the browser. The one drawn here is real: scan it and it opens this site.</p>
+        <p class="tools">HTML, CSS, JavaScript</p>
+        <a class="go" href="https://khushi0389.github.io/qr-code-generator/" target="_blank" rel="noopener">Try it live</a>
+      </article>
+  </div>
 </section>
 
-<!-- services section-->
-<section id="services">
-    <div class="container">
-        <h1 class="text-center">Coursework</h1>
-        <div class="row">
-            <div class="col-lg-4 mt-4">
-                <div class="card servicesText">
-                    <div class="card-body">
-                        <i class="fas servicesIcon fa-clock"></i>
-                        <h4 class="card-title mt-3">Google Data Analytics</h4>
-                        <p class="card-text mt-3">This course equips learners with essential skills in data analysis using tools like SQL, R, Tableau, and spreadsheets.</p>
-                        <div class="text-center">
-                            <a href="images/certificates/google-data-analytics.jpg" class="btn btn-success mt-2" target="_blank">Certificate</a>
-                        </div>
-                    </div>
-                </div>  
-            </div>
-            
-            <div class="col-lg-4 mt-4">
-                <div class="card servicesText">
-                    <div class="card-body">
-                        <i class='fas servicesIcon fa-layer-group'></i>
-                        <h4 class="card-title mt-3">Machine Learning</h4>
-                        <p class="card-text mt-3">Introduction to supervised and unsupervised learning, neural networks, and hands-on exercises using Octave or MATLAB.</p>
-                        <div class="text-center">
-                            <a href="images/certificates/machine-learning.jpg" class="btn btn-success mt-2" target="_blank">Certificate</a>
-                        </div>
-                    </div>
-                </div>  
-            </div>
-
-            <div class="col-lg-4 mt-4">
-                <div class="card servicesText">
-                    <div class="card-body">
-                        <i class='far servicesIcon fa-check-circle'></i>
-                        <h4 class="card-title mt-3">Version Control by Meta</h4>
-                        <p class="card-text mt-3">Advanced Git/GitHub skills including branching, merging, and managing team projects.</p>
-                        <div class="text-center">
-                            <a href="images/certificates/version-control.jpg" class="btn btn-success mt-2" target="_blank">Certificate</a>
-                        </div>
-                    </div>
-                </div>  
-            </div>
-        </div>
-
-        <div class="row">
-            <div class="col-lg-4 mt-4">
-                <div class="card servicesText">
-                    <div class="card-body">
-                        <i class='fas servicesIcon fa-search'></i>
-                        <h4 class="card-title mt-3">Data Visualization with Power BI</h4>
-                        <p class="card-text mt-3">Learned how to build interactive dashboards and visuals for data-driven insights using Microsoft Power BI.</p>
-                        <div class="text-center">
-                            <a href="images/certificates/power-bi.jpg" class="btn btn-success mt-2" target="_blank">Certificate</a>
-                        </div>
-                    </div>
-                </div>  
-            </div>
-
-            <div class="col-lg-4 mt-4">
-                <div class="card servicesText">
-                    <div class="card-body">
-                        <i class='fas servicesIcon fa-brain'></i>
-                        <h4 class="card-title mt-3">Deep Learning for Developers</h4>
-                        <p class="card-text mt-3">Gained insights into building and training deep neural networks using industry tools and frameworks.</p>
-                        <div class="text-center">
-                            <a href="images/certificates/deep-learning.jpg" class="btn btn-success mt-2" target="_blank">Certificate</a>
-                        </div>
-                    </div>
-                </div>  
-            </div>
-
-            <div class="col-lg-4 mt-4">
-                <div class="card servicesText">
-                    <div class="card-body">
-                        <i class='fas servicesIcon fa-code'></i>
-                        <h4 class="card-title mt-3">Coding for Everyone: C and C++</h4>
-                        <p class="card-text mt-3">Learned programming fundamentals, data structures, and problem-solving using C and C++.</p>
-                        <div class="text-center">
-                            <a href="images/certificates/c-cpp.jpg" class="btn btn-success mt-2" target="_blank">Certificate</a>
-                        </div>
-                    </div>
-                </div>  
-            </div>
-        </div>
+<section class="skills" id="skills">
+  <div class="wrap">
+    <h2>Skills, as a pinout</h2>
+    <p class="sub">Choose a pin to see where I have used it.</p>
+    <div class="chip">
+      <ul class="pins left"><li><button type="button" data-used="http">C++</button></li><li><button type="button" data-used="teach snap log cluster">Java</button></li><li><button type="button" data-used="move match">Python</button></li><li><button type="button" data-used="qr">JavaScript</button></li><li><button type="button" data-used="=Studied in the Google Data Analytics certificate">SQL</button></li><li><button type="button" data-used="qr">HTML, CSS</button></li><li><button type="button" data-used="log">Spring Boot</button></li><li><button type="button" data-used="=Sentiment analysis tool, NLP internship">Flask</button></li><li><button type="button" data-used="match">FastAPI</button></li><li><button type="button" data-used="match">Streamlit</button></li><li><button type="button" data-used="cluster">Swing</button></li><li><button type="button" data-used="teach snap">Android</button></li></ul>
+      <div class="die"></div>
+      <div class="read" aria-live="polite"><b>C++</b><p></p></div>
+      <ul class="pins right"><li><button type="button" data-used="move match">scikit-learn</button></li><li><button type="button" data-used="match">spaCy</button></li><li><button type="button" data-used="match">Hugging Face</button></li><li><button type="button" data-used="=Certificate from Great Learning">Power BI</button></li><li><button type="button" data-used="log">MySQL</button></li><li><button type="button" data-used="teach match">SQLite</button></li><li><button type="button" data-used="=Also in my toolkit">MongoDB</button></li><li><button type="button" data-used="snap">Firebase</button></li><li><button type="button" data-used="chat">AWS</button></li><li><button type="button" data-used="http">Linux</button></li><li><button type="button" data-used="=Version Control certificate from Meta">Git</button></li><li><button type="button" data-used="=Also in my toolkit">Postman</button></li></ul>
     </div>
+  </div>
 </section>
 
-
-<!-- portfolio section-->
-<section id="portfolio">
-    <div class="container mt-3">
-        <h1 class="text-center">Portfolio</h1>
-        <div class="row">
-            <div class="col-lg-4 mt-4">
-                <div class="card">
-                    <img class="card-img-top" src="images/http_server.jpg" alt="Card image" style="width:100%">
-                    <div class="card-body">
-                        <h4 class="card-title">HTTP Server using C++</h4>
-                        <p class="card-text">A multithreaded, persistent HTTP server built from scratch using sockets in C++.</p>
-                        <div class="text-center">
-                            <a href="https://github.com/Khushi0389/cpp-http-server" class="btn btn-success" target="_blank">Link</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-lg-4 mt-4">
-                <div class="card portfolioContent">
-                    <img class="card-img-top" src="images/social-media.jpg" alt="Card image" style="width:100%">
-                    <div class="card-body">
-                        <h4 class="card-title">Social Media App</h4>
-                        <p class="card-text">SnapSocial is an innovative social media application designed to enhance user engagement and personal development.</p>
-                        <div class="text-center">
-                            <a href="https://github.com/Khushi0389/SnapSocial" class="btn btn-success">Link</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-lg-4 mt-4">
-                <div class="card portfolioContent">
-                    <img class="card-img-top" src="images/journal.jpeg" alt="Card image" style="width:100%">
-                    <div class="card-body">
-                        <h4 class="card-title">DailyLog - Journal App</h4>
-                        <p class="card-text">A personal journaling application built using Spring Boot and MySQL backend.</p>
-                        <div class="text-center">
-                            <a href="https://github.com/Khushi0389/DailyLog" class="btn btn-success" target="_blank">Link</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        <br>
-        <div class="row">
-            <div class="col-lg-4 mt-4">
-                <div class="card portfolioContent">
-                    <img class="card-img-top" src="images/portfolioImage4.jpg" alt="Card image" style="width:100%">
-                    <div class="card-body">
-                        <h4 class="card-title">Student Management App</h4>
-                        <p class="card-text">TeachTrack is a comprehensive student management application designed for educators to efficiently handle administrative tasks.</p>
-                        <div class="text-center">
-                            <a href="https://github.com/Khushi0389/TeachTrack" class="btn btn-success">Link</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-4 mt-4">
-                <div class="card portfolioContent">
-                    <img class="card-img-top" src="images/smart_move.jpg" alt="Card image" style="width:100%">
-                    <div class="card-body">
-                        <h4 class="card-title">SmartMove</h4>
-                        <p class="card-text">A machine learning-based HAR system that uses smartphone sensor data to classify common human activities</p>
-                        <div class="text-center">
-                            <a href="https://github.com/Khushi0389/SmartMove-HAR-Project" class="btn btn-success" target="_blank">Link</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-4 mt-4 d-flex">
-    <div class="card h-100">
-        <img class="card-img-top" src="images/clustering.png" alt="Clustering Analysis" style="width:100%">
-        <div class="card-body d-flex flex-column">
-            <h4 class="card-title">Clustering Analysis</h4>
-            <p class="card-text">Exploratory data analysis and clustering implementation using Java on real-world datasets.</p>
-            <div class="text-center mt-auto">
-                <a href="https://github.com/Khushi0389/ClusteringAnalysis" class="btn btn-success" target="_blank">Link</a>
-            </div>
-        </div>
+<section class="about" id="about">
+  <div class="wrap">
+    <img src="images/khushi-bengaluru.jpg" width="479" height="617" loading="lazy" alt="Khushi sitting outdoors in a city square, beside a colourful bus">
+    <div>
+      <h2>I like turning messy engineering problems into tools people actually use</h2>
+      <p>My day job is making chip-design workflows faster and more reliable. Before that I tested web platforms, built NLP tools and made Android apps, and I studied computer science twice over.</p>
+      <ol class="path">
+        <li><time>Now</time><div><b>Senior Engineer</b><span>Custom EDA tools and software, Bengaluru</span></div></li>
+        <li><time>2024</time><div><b>M.Tech, Computer Science (Advanced Computing)</b><span>Maulana Azad National Institute of Technology, Bhopal. CGPA 9.5</span></div></li>
+        <li><time>2024</time><div><b>Web Development Intern</b><span>OctaNet Services. Built a responsive landing page and a to-do app</span></div></li>
+        <li><time>2023</time><div><b>Web Solutions Intern</b><span>Globals ITeS, Bangalore. Tested e-commerce and tourism platforms and reported more than 25 bugs</span></div></li>
+        <li><time>2022</time><div><b>NLP Intern</b><span>Jorhat Engineering College. Built a sentiment analysis tool with a live web interface</span></div></li>
+        <li><time>2020</time><div><b>B.Tech, Computer Science and Engineering</b><span>Jorhat Engineering College, Assam. CGPA 9.17</span></div></li>
+      </ol>
     </div>
-</div>
-
-</div>
-        <br>
-        <div class="row">
-
-            <div class="col-lg-4 mt-4">
-                <div class="card portfolioContent">
-                    <img class="card-img-top" src="images/skill_match_ai.png" alt="Card image" style="width:100%">
-                    <div class="card-body">
-                        <h4 class="card-title">SkillMatch-AI</h4>
-                        <p class="card-text">A smart resume and job matching tool using Streamlit and HuggingFace Transformers.</p>
-                        <div class="text-center">
-                            <a href="https://github.com/Khushi0389/skillmatch-ai" class="btn btn-success" target="_blank">Link</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-lg-4 mt-4">
-                <div class="card portfolioContent">
-                    <img class="card-img-top" src="images/chat1.jpg" alt="Card image" style="width:100%">
-                    <div class="card-body">
-                        <h4 class="card-title">Chatbot using AWS</h4>
-                        <p class="card-text">This HotelBookingBot is integrated with facebookand WhatsApp.</p>
-                        <div class="text-center">
-                            <a href="https://www.facebook.com/profile.php?id=61553286394216" class="btn btn-success">Link</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-lg-4 mt-4">
-                <div class="card portfolioContent">
-                    <img class="card-img-top" src="images/best-qr-code-generator.png" alt="Card image" style="width:100%">
-                    <div class="card-body">
-                        <h4 class="card-title">QR code Generator using JavaScript</h4>
-                        <p class="card-text">Generate QR codes seamlessly with JS.</p>
-                        <div class="text-center">
-                            <a href="https://khushi0389.github.io/qr-code-generator/" class="btn btn-success">Link</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+  </div>
 </section>
 
-<!-- resume download section -->
-<section id="resume" class="text-center mt-5">
-    <div class="container">
-        <h2 class="mb-4">Download My CV</h2>
-        <a href="files/Khushi_Gupta_CV.pdf" class="btn btn-outline-success btn-lg" download>
-            <i class="fas fa-arrow-down"></i> Download CV
-        </a>
+<section class="certs" id="certificates">
+  <div class="wrap">
+    <h2>Certificates</h2>
+    <div class="grid">
+      <a class="cert" href="images/certificates/machine-learning.jpg" target="_blank" rel="noopener">
+        <img src="images/certificates/machine-learning.jpg" width="1080" height="837" loading="lazy" alt="Certificate: Machine Learning, Stanford Online">
+        <b>Machine Learning</b><span>Stanford Online</span>
+      </a>
+      <a class="cert" href="images/certificates/deep-learning.jpg" target="_blank" rel="noopener">
+        <img src="images/certificates/deep-learning.jpg" width="1080" height="734" loading="lazy" alt="Certificate: Deep Learning for Developers, Infosys Springboard">
+        <b>Deep Learning for Developers</b><span>Infosys Springboard</span>
+      </a>
+      <a class="cert" href="images/certificates/google-data-analytics.jpg" target="_blank" rel="noopener">
+        <img src="images/certificates/google-data-analytics.jpg" width="1080" height="877" loading="lazy" alt="Certificate: Google Data Analytics, Google">
+        <b>Google Data Analytics</b><span>Google</span>
+      </a>
+      <a class="cert" href="images/certificates/version-control.jpg" target="_blank" rel="noopener">
+        <img src="images/certificates/version-control.jpg" width="1080" height="833" loading="lazy" alt="Certificate: Version Control, Meta">
+        <b>Version Control</b><span>Meta</span>
+      </a>
+      <a class="cert" href="images/certificates/c-cpp.jpg" target="_blank" rel="noopener">
+        <img src="images/certificates/c-cpp.jpg" width="1080" height="880" loading="lazy" alt="Certificate: Coding for Everyone: C and C++, UC Santa Cruz">
+        <b>Coding for Everyone: C and C++</b><span>UC Santa Cruz</span>
+      </a>
+      <a class="cert" href="images/certificates/power-bi.jpg" target="_blank" rel="noopener">
+        <img src="images/certificates/power-bi.jpg" width="1080" height="765" loading="lazy" alt="Certificate: Power BI Projects, Great Learning">
+        <b>Power BI Projects</b><span>Great Learning</span>
+      </a>
     </div>
+  </div>
 </section>
 
-
-<!-- contact section-->
-<section id="contact">
-    <div class="container mt-3 contactContent">
-        <h1 class="text-center">Contact Me</h1>
-
-        <div class="row mt-4">
-            <!-- Google Map -->
-            <div class="col-lg-6 mb-4">
-                <div style="width: 100%; height: 400px;">
-                    <iframe style="height:100%; width:100%; border:0;" frameborder="0"
-                        src="https://www.google.com/maps/embed/v1/place?q=Bangalore,India&zoom=12&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8"
-                        allowfullscreen>
-                    </iframe>
-                </div>
-            </div>
-
-             <!-- Contact Form -->
-      <div class="col-lg-6 mb-4">
-        <form id="contact-form">
-          <div class="mb-3">
-            <input type="text" name="name" class="form-control" placeholder="Name" required>
-          </div>
-          <div class="mb-3">
-            <input type="email" name="email" class="form-control" placeholder="Email" required>
-          </div>
-          <div class="mb-3">
-            <input type="text" name="title" class="form-control" placeholder="Subject" required>
-          </div>
-          <div class="mb-3">
-            <textarea name="message" class="form-control" rows="5" placeholder="Your message" required></textarea>
-          </div>
-          <div class="text-end">
-            <button type="submit" class="btn btn-success">Send</button>
-          </div>
-        </form>
-<p id="success-message" style="color: green; display: none;">Message sent successfully!</p>
-
-            </div>
-        </div>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let’s talk</h2>
+      <p>Write to me here, or find me at any of these.</p>
+      <ul>
+        <li><a href="mailto:khushigupta10857@gmail.com">khushigupta10857@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/khushi-gupta-844195300" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/Khushi0389" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.hackerrank.com/profile/khushigupta10857" target="_blank" rel="noopener">HackerRank</a></li>
+      </ul>
     </div>
+    <form id="contact-form">
+      <label for="f-name">Name</label>
+      <input id="f-name" name="name" autocomplete="name" required>
+      <label for="f-email">Email</label>
+      <input id="f-email" name="email" type="email" autocomplete="email" required>
+      <label for="f-title">Subject</label>
+      <input id="f-title" name="title" required>
+      <label for="f-message">Message</label>
+      <textarea id="f-message" name="message" rows="5" required></textarea>
+      <button class="btn" type="submit">Send message</button>
+      <p class="status" role="status"></p>
+    </form>
+  </div>
 </section>
+</main>
 
-<!-- footer section-->
-<footer id="footer" class="mt-5 bg-dark text-white text-center py-4">
-    <div class="container">
-        <p class="mb-2">© 2025 Khushi Gupta. All rights reserved.</p>
-        <!-- Footer social icons -->
-        <div class="social-icons">
-            <a href="https://www.linkedin.com/in/khushi-gupta-844195300" target="_blank" class="me-3 text-white"><i class="fab fa-linkedin"></i></a>
-            <a href="https://github.com/Khushi0389" target="_blank" class="me-3 text-white"><i class="fab fa-github"></i></a>
-            <a href="https://www.hackerrank.com/profile/khushigupta10857" target="_blank" class="me-3 text-white">
-                <i class="fab fa-hackerrank"></i>
-            </a>
-        </div>
-    </div>
-</footer>
+<footer><span>© 2026 Khushi Gupta</span><a href="#home">Back to top</a></footer>
 
-<!-- load javascript after loading all html content -->
-<script src="script/script.js"></script>
+<dialog id="viewer" aria-label="Certificate"><img alt=""><button class="btn" type="button">Close</button></dialog>
+
+<script src="script/email.min.js" defer></script>
+<script src="script/wires.js" defer></script>
+<script src="script/dots.js" defer></script>
+<script src="script/main.js" defer></script>
 </body>
 </html>
